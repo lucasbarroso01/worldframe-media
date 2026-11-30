@@ -447,8 +447,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
   document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement){ try{ screen.orientation.unlock && screen.orientation.unlock(); }catch(e){} } });
 })();
 // Replace with your Gumroad product link when it's ready.
-const CHECKOUT_URL = "";
-if (CHECKOUT_URL) document.querySelectorAll('#buyBtn').forEach(a => { a.href = CHECKOUT_URL; a.target = "_blank"; a.rel = "noopener"; });
+const CHECKOUT_URL = "https://pay.kiwify.com/rD7iHgc";
+if (CHECKOUT_URL) document.querySelectorAll('.checkout, #buyBtn').forEach(a => { a.href = CHECKOUT_URL; a.target = "_blank"; a.rel = "noopener"; });
 
 const DATA = {
   "1973": { title: "1973, the Arab oil embargo", src: "Approximate yearly averages. Sources: U.S. Energy Information Administration, U.S. Bureau of Labor Statistics. Historical, not live.",
