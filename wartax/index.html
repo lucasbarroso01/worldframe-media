@@ -472,7 +472,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 })();
 (function(){const v=document.getElementById('vsl'),u=document.getElementById('unmute'); if(!v||!u) return;
   v.muted=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{});
-  u.addEventListener('click',()=>{ v.muted=false; v.loop=false; v.currentTime=0; v.controls=true; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); u.hidden=true; });
+  u.addEventListener('click',()=>{ document.querySelectorAll('.vgal video').forEach(o=>{o.muted=true;}); document.querySelectorAll('.vgal .snd').forEach(bb=>{bb.setAttribute('aria-pressed','false'); bb.textContent='🔊 Tap for sound';}); v.muted=false; v.loop=false; v.currentTime=0; v.controls=true; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); u.hidden=true; });
 })();
 (function(){const v=document.getElementById('vsl'), b=document.getElementById('fsBtn'); if(!v||!b) return;
   b.addEventListener('click', async ()=>{
