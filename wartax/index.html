@@ -187,6 +187,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 .mail{font:400 13px var(--f-mono);color:var(--mute);user-select:all}
 
 .vsl{border-top:0;padding-block:40px 24px}
+.unmute{position:absolute;inset:0;margin:auto;width:min(340px,80%);height:fit-content;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 18px;background:rgba(225,29,46,.92);color:#fff;border:0;border-radius:16px;cursor:pointer;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pulse 1.6s ease-in-out infinite;font-family:var(--f-display)}
+.unmute .ic{font-size:34px;line-height:1}.unmute b{font:800 18px var(--f-display)}.unmute small{font:600 14px var(--f-display);opacity:.9}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.unmute{animation:none}}
 .vsl-h{font:800 clamp(26px,3.6vw,44px)/1.05 var(--f-display);letter-spacing:-.03em;margin:14px 0 22px;max-width:28ch}
 .vsl-h em{font:italic 400 1.06em var(--f-serif)}
 .player{position:relative;aspect-ratio:16/9;max-width:100%;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(225,29,46,.6)}
@@ -224,7 +228,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     <div class="eyebrow">Watch first · 4 minutes</div>
     <h2 class="vsl-h">How a war on the other side of the world ends up in <em>your</em> budget<span class="dot">.</span></h2>
     <div class="player">
-      <video id="vsl" src="vsl.mp4" poster="vsl_poster.jpg" controls playsinline preload="metadata"></video>
+      <video id="vsl" src="vsl.mp4" poster="vsl_poster.jpg" autoplay muted playsinline loop preload="auto"></video>
+      <button class="unmute" id="unmute" type="button"><span class="ic">🔊</span><b>Your video is playing</b><small>Tap to turn on sound</small></button>
     </div>
     <div class="pbar">
       <button class="btn ghost" id="fsBtn" type="button">⛶ Full screen</button>
@@ -438,6 +443,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 </footer>
 
 <script>
+(function(){const v=document.getElementById('vsl'),u=document.getElementById('unmute'); if(!v||!u) return;
+  v.muted=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{});
+  u.addEventListener('click',()=>{ v.muted=false; v.loop=false; v.currentTime=0; v.controls=true; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); u.hidden=true; });
+})();
 (function(){const v=document.getElementById('vsl'), b=document.getElementById('fsBtn'); if(!v||!b) return;
   b.addEventListener('click', async ()=>{
     try{ if(v.requestFullscreen){ await v.requestFullscreen(); } else if(v.webkitEnterFullscreen){ v.webkitEnterFullscreen(); } }catch(e){}
